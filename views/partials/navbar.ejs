@@ -1,0 +1,96 @@
+<%
+const navVariant = typeof variant !== 'undefined' ? variant : 'home';
+%>
+<% if (navVariant === 'home') { %>
+<header class="bg-[#131313]/90 backdrop-blur-xl font-space-grotesk uppercase tracking-tighter fixed top-0 w-full z-50 flex justify-between items-center px-8 h-20 max-w-none shadow-[0_4px_30px_rgba(0,0,0,0.5)] border-none hidden md:flex">
+<div class="text-2xl font-black italic text-white tracking-widest">STRENS</div>
+<nav class="flex gap-8 items-center h-full">
+<a class="text-white/70 hover:text-white transition-colors duration-200 h-full flex items-center font-bold text-sm" href="#">Shop</a>
+<a class="text-white/70 hover:text-white transition-colors duration-200 h-full flex items-center font-bold text-sm" href="#">New Arrivals</a>
+<a class="text-white/70 hover:text-white transition-colors duration-200 h-full flex items-center font-bold text-sm" href="#">Equipment</a>
+<a class="text-white/70 hover:text-white transition-colors duration-200 h-full flex items-center font-bold text-sm" href="#">Support</a>
+</nav>
+<div class="flex gap-6 items-center text-[#E60000]">
+<button aria-label="shopping_cart" class="scale-95 duration-150 hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+</button>
+<button aria-label="person" class="scale-95 duration-150 hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+</button>
+</div>
+</header>
+<% } else if (navVariant === 'shop') { %>
+<nav class="bg-[#131313]/90 backdrop-blur-xl border-b border-[#2A2A2A] fixed top-0 w-full z-50">
+<div class="flex justify-between items-center px-8 h-20 w-full max-w-none mx-auto">
+<div class="flex items-center gap-8">
+<a class="text-2xl font-black italic text-white tracking-widest font-headline" href="#">STRENS</a>
+<div class="hidden md:flex gap-6">
+<a class="font-space-grotesk uppercase tracking-tighter text-[#E60000] border-b-2 border-[#E60000] pb-1 font-headline" href="#">Shop</a>
+<a class="font-space-grotesk uppercase tracking-tighter text-white/70 hover:text-white transition-colors duration-200 font-headline" href="#">New Arrivals</a>
+<a class="font-space-grotesk uppercase tracking-tighter text-white/70 hover:text-white transition-colors duration-200 font-headline" href="#">Equipment</a>
+<a class="font-space-grotesk uppercase tracking-tighter text-white/70 hover:text-white transition-colors duration-200 font-headline" href="#">Support</a>
+</div>
+</div>
+<div class="flex items-center gap-4 text-[#E60000]">
+<div class="hidden md:flex items-center bg-surface-container-highest px-3 py-1.5 rounded-DEFAULT border-b-2 border-outline-variant focus-within:border-primary transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-sm mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm text-on-surface placeholder-on-surface-variant w-32 outline-none" placeholder="Search..." type="text"/>
+</div>
+<button class="hover:text-white transition-colors duration-200 scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+</button>
+<button class="hover:text-white transition-colors duration-200 scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+</div>
+</div>
+</nav>
+<% } else if (navVariant === 'product') { %>
+<header class="bg-[#131313]/90 backdrop-blur-xl font-space-grotesk uppercase tracking-tighter fixed top-0 w-full z-50 border-b border-[#2A2A2A] flat no shadows flex justify-between items-center px-8 h-20 w-full max-w-none hidden md:flex">
+<div class="text-2xl font-black italic text-white tracking-widest">STRENS</div>
+<nav class="flex gap-8">
+<a class="text-[#E60000] border-b-2 border-[#E60000] pb-1 hover:text-white transition-colors duration-200" href="#">Shop</a>
+<a class="text-white/70 hover:text-white transition-colors duration-200" href="#">New Arrivals</a>
+<a class="text-white/70 hover:text-white transition-colors duration-200" href="#">Equipment</a>
+<a class="text-white/70 hover:text-white transition-colors duration-200" href="#">Support</a>
+</nav>
+<div class="flex gap-6 items-center">
+<a class="text-[#E60000] hover:text-white transition-colors duration-200 scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+</a>
+<a class="text-[#E60000] hover:text-white transition-colors duration-200 scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+</a>
+</div>
+</header>
+<% } else if (navVariant === 'cart') { %>
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/90 backdrop-blur-xl border-b border-[#2A2A2A] flat no shadows">
+<div class="flex justify-between items-center px-8 h-20 w-full max-w-none">
+<div class="text-2xl font-black italic text-white tracking-widest">
+                STRENS
+            </div>
+<div class="hidden md:flex gap-8">
+<a class="font-space-grotesk uppercase tracking-tighter text-white/70 hover:text-white transition-colors duration-200" href="#">Shop</a>
+<a class="font-space-grotesk uppercase tracking-tighter text-white/70 hover:text-white transition-colors duration-200" href="#">New Arrivals</a>
+<a class="font-space-grotesk uppercase tracking-tighter text-white/70 hover:text-white transition-colors duration-200" href="#">Equipment</a>
+<a class="font-space-grotesk uppercase tracking-tighter text-white/70 hover:text-white transition-colors duration-200" href="#">Support</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-white/70 hover:text-white transition-colors duration-200 scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+</button>
+<button class="text-white/70 hover:text-white transition-colors duration-200 scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+</div>
+</div>
+</nav>
+<% } else if (navVariant === 'checkout') { %>
+<header class="w-full py-8 px-6 lg:px-12 flex justify-center items-center bg-surface-container-low">
+<a class="text-3xl font-black italic text-white tracking-widest font-headline" href="/">STRENS</a>
+<div class="absolute right-6 lg:right-12 flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">lock</span>
+<span class="text-xs font-label uppercase tracking-widest font-semibold">Secure Checkout</span>
+</div>
+</header>
+<% } %>

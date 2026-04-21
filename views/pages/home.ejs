@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>STRENS | Engineered For Power</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<!-- Tailwind Config -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#690005",
+                        "primary-container": "#e60000",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed": "#410000",
+                        "outline-variant": "#5f3f3a",
+                        "background": "#131313",
+                        "surface-container-highest": "#353534",
+                        "secondary-fixed-dim": "#c9c6c5",
+                        "tertiary-fixed": "#e3e2e2",
+                        "on-primary": "#690000",
+                        "surface-dim": "#131313",
+                        "surface-variant": "#353534",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "surface-container": "#201f1f",
+                        "on-secondary": "#313030",
+                        "on-primary-fixed-variant": "#930100",
+                        "inverse-primary": "#c00000",
+                        "surface-tint": "#ffb4a8",
+                        "tertiary": "#c7c6c6",
+                        "secondary-container": "#484646",
+                        "surface-container-high": "#2a2a2a",
+                        "secondary": "#c9c6c5",
+                        "inverse-surface": "#e5e2e1",
+                        "tertiary-container": "#727272",
+                        "on-tertiary": "#2f3131",
+                        "on-tertiary-fixed-variant": "#464747",
+                        "on-tertiary-container": "#f9f8f8",
+                        "on-secondary-container": "#b8b4b4",
+                        "outline": "#b08781",
+                        "primary": "#ffb4a8",
+                        "surface-container-low": "#1c1b1b",
+                        "error": "#ffb4ab",
+                        "surface": "#131313",
+                        "on-background": "#e5e2e1",
+                        "secondary-fixed": "#e6e1e1",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-surface-variant": "#e9bcb5",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-primary-container": "#fff7f5",
+                        "surface-bright": "#393939",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "on-secondary-fixed-variant": "#484646",
+                        "primary-fixed": "#ffdad4",
+                        "inverse-on-surface": "#313030",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "error-container": "#93000a",
+                        "on-surface": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "safe": "env(safe-area-inset-bottom)"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+<%
+const bentoCards = typeof homeBentoCards !== 'undefined' ? homeBentoCards : [
+    {
+        category: 'Dumbbells',
+        title: 'Hex Series',
+        priceLabel: 'From $45.00',
+        imageAlt: 'A heavy black hexagonal dumbbell resting on a black rubber gym floor, top down view, stark contrast',
+        imageSrc: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDz5dzsQNCwJkusBvgOUqp-9cEnKOsXeWXzGpdTvayIp_YBgyqlkmy5MBCzVFVkoE9DyfyrzHux0QpiNUA12QdFQcbUWmC6QJxmFOS257M6PRVCcP9q88m-e_1TpfEtES0D4fWkafQro5HISXt2aAenMwKJGZ0kLFOw8LFV3LniCAbXm18UHnQez2c_W2BOPouOLr5zjBwk0l_2idti0FLd0mHjXmlE_8cbzIioCPxFEKMfAUs9hY4hLp_zbK0Vjk8qlPi0N19bXg',
+        imageClass: 'w-48 h-48 object-cover rounded-full mix-blend-lighten opacity-80 group-hover:scale-110 transition-transform duration-500'
+    },
+    {
+        category: 'Plates',
+        title: 'Comp Bumpers',
+        priceLabel: 'From $65.00',
+        imageAlt: 'Stack of black competition bumper plates, edge view showing weight markings, minimal dark background',
+        imageSrc: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB1pFFcTHLXhRK0p22kQSAXvLv5r15k3OdrBzqePfm9XBU-IIKly_9p0HEKWnoAq7XQYfWrzoF1qtRj071MfqydCRg-M6QHAMbPhYCsZTeyzARkAcOlkYN3FBS8Nt44YPcQFOM4WLkYlG-r8-q_MmKrHCgTLBHzH3yRZFIaX1GCK4N1imxwB-GHZ5gqtD4VtYPyCDD4o6WaP2mXGlHsEJGiXZiaNhfdCkw1NbKK3dOXjQ1xbEt_9QxtAbwm-fj966aq2eS7esf8Ug',
+        imageClass: 'w-full h-48 object-cover mix-blend-lighten opacity-70 group-hover:scale-110 transition-transform duration-500'
+    }
+];
+const featureCards = typeof homeFeatureCards !== 'undefined' ? homeFeatureCards : [
+    {
+        icon: 'precision_manufacturing',
+        title: 'Machined Precision',
+        description: 'Every bar and plate is calibrated to within a 10-gram tolerance. Exact specifications for exact training.'
+    },
+    {
+        icon: 'shield',
+        title: 'Industrial Durability',
+        description: 'Finished with military-grade Cerakote and hardened urethane. Built to survive the most abusive gym environments.'
+    },
+    {
+        icon: 'workspace_premium',
+        title: 'Lifetime Warranty',
+        description: 'We stand behind the steel. Our structural integrity warranty guarantees performance for life.'
+    }
+];
+%>
+<!-- TopAppBar -->
+<%- include('../partials/navbar', { variant: 'home' }) %>
+<!-- Main Content -->
+<main class="w-full">
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex flex-col justify-end pb-24 md:pb-32 pt-24 px-6 md:px-12 w-full overflow-hidden">
+<!-- Background Layer -->
+<div class="absolute inset-0 z-0 bg-surface-container-lowest">
+<img alt="Hero Background" class="w-full h-full object-cover opacity-40 mix-blend-luminosity" data-alt="Dark dramatic shot of heavy black bumper plates stacked on a barbell in a moody gym setting, low key lighting, industrial aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJS_v0g3XONfAJKpxoG8uVnr2KRmAspwYT9MblDf_4ZVhEw9u3FkL-kX2hHYMJue6H3WG3_CqEn443yWZCb6CNWURityCAgKZSINf_YeY4WDfwlNJi1sZe8wN_FqkHqh-vmYuNUl4_vM0ZJsmkDGLzoGclEL_qgoe3NegUgy6s2EUX_iWwJqq98X7orK-EZfWdqY3753ARaq-_ZCOeyWmWj-X3a1yQBIadADCBINOmdmPawsteGvihh1TvJe-kZVPpANK32UibFA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+</div>
+<!-- Content Layer -->
+<div class="relative z-10 max-w-7xl mx-auto w-full flex flex-col gap-8 md:w-3/4">
+<div class="inline-flex">
+<span class="font-label text-xs tracking-[0.2em] text-primary-container uppercase font-bold px-3 py-1 bg-primary-container/10 border border-primary-container/20 rounded">Pro-Grade Equipment</span>
+</div>
+<h1 class="font-headline font-black text-6xl md:text-8xl lg:text-[140px] leading-[0.85] tracking-tighter uppercase text-on-surface">
+                    ENGINEERED<br/>
+<span class="text-primary-container relative inline-block">
+                        FOR POWER.
+                        <!-- Subtle underline accent -->
+<span class="absolute -bottom-2 left-0 w-full h-[0.1em] bg-gradient-to-r from-primary-container to-transparent"></span>
+</span>
+</h1>
+<p class="font-body text-on-surface-variant text-lg md:text-xl max-w-xl leading-relaxed mt-4 border-l-2 border-outline-variant/30 pl-6">
+                    Precision machined. Brutally tested. Equipment designed for athletes who refuse to compromise on performance.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 mt-8">
+<button class="bg-primary-container text-on-primary-container font-headline font-bold uppercase tracking-tight px-10 py-5 rounded-DEFAULT hover:bg-inverse-primary transition-colors duration-200 w-full sm:w-auto text-center shadow-[0_0_40px_rgba(230,0,0,0.15)] flex items-center justify-center gap-2">
+                        Explore Collection
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Featured Products Bento Grid -->
+<section class="bg-surface py-24 md:py-32 px-6 md:px-12 border-t border-outline-variant/10">
+<div class="max-w-7xl mx-auto flex flex-col gap-12">
+<div class="flex flex-col md:flex-row justify-between items-end gap-6">
+<div class="flex flex-col gap-2">
+<h2 class="font-headline font-black text-4xl md:text-5xl uppercase tracking-tighter text-on-surface">New Arrivals</h2>
+<p class="font-body text-on-surface-variant">The latest additions to the Strens arsenal.</p>
+</div>
+<a class="font-body font-bold text-sm uppercase tracking-wider flex items-center gap-2 group text-on-surface" href="#">
+                        View All <span class="material-symbols-outlined text-primary-container group-hover:translate-x-1 transition-transform duration-200">east</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[400px]">
+<!-- Bento Item 1 (Large) -->
+<a class="md:col-span-2 relative group overflow-hidden bg-surface-container-low rounded-DEFAULT" href="#">
+<img class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-500 group-hover:scale-105" data-alt="Close-up of a knurled metal barbell resting on a rack, sharp focus on the texture, dark gym background, premium feel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkJZxVnYtnjH9cHRsp3PvvXJpmifbB-6DDmtYCNKl-oAABgc22KdM3JC6sW99A7SrkS9RHnYx8Th-2wjSJkIuiArfcKbjiGV6wHqnZCtDe3G2OE_Vrxq59PxvVC-E_Q0KeiTrFhgtwM5s_RwGSTmJreQfKNdR7VAoaFDyXdMAU4CiG-cIcGcUVy5yaAak_GVDKFg__BuLMB9Bls1aVbgf7HSbiVXWVmwBpnUnDwGPqaKYKJSMRb4Ks2DP9IGJKK4R7wGJhFHIVMg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8 w-full">
+<span class="font-label text-xs tracking-widest uppercase text-primary-container mb-2 block font-bold">Barbells</span>
+<h3 class="font-headline font-bold text-3xl uppercase tracking-tight text-on-surface">The Obsidian Bar</h3>
+<p class="font-body text-on-surface-variant mt-2 max-w-md">Cerakote finish, 200k PSI tensile strength, aggressive knurling.</p>
+</div>
+</a>
+<% bentoCards.forEach(card => { %>
+<a class="relative group overflow-hidden bg-surface-container-low rounded-DEFAULT flex flex-col p-8 transition-colors duration-200 hover:bg-surface-container-high border border-outline-variant/5" href="#">
+<div class="flex-grow flex items-center justify-center relative z-10">
+<img class="<%= card.imageClass %>" data-alt="<%= card.imageAlt %>" src="<%= card.imageSrc %>"/>
+</div>
+<div class="relative z-20 mt-auto">
+<span class="font-label text-xs tracking-widest uppercase text-surface-tint mb-1 block"><%= card.category %></span>
+<h3 class="font-headline font-bold text-xl uppercase tracking-tight text-on-surface"><%= card.title %></h3>
+<span class="font-body text-sm text-on-surface-variant block mt-1"><%= card.priceLabel %></span>
+</div>
+</a>
+<% }) %>
+<!-- Bento Item 4 -->
+<a class="md:col-span-2 relative group overflow-hidden bg-surface-container-highest rounded-DEFAULT flex flex-col justify-center p-12 border-l-4 border-primary-container" href="#">
+<div class="max-w-lg z-10">
+<h3 class="font-headline font-black text-4xl uppercase tracking-tighter text-on-surface mb-4">Build Your <br/> Sanctuary.</h3>
+<p class="font-body text-on-surface-variant mb-8">Custom rack configurations and flooring solutions designed for commercial spaces and elite home gyms.</p>
+<span class="inline-flex items-center gap-2 font-headline font-bold uppercase text-sm border-b-2 border-primary-container pb-1 hover:text-primary transition-colors">
+                                View Stands &amp; Racks <span class="material-symbols-outlined text-sm">east</span>
+</span>
+</div>
+</a>
+</div>
+</div>
+</section>
+<!-- Asymmetric Category Section -->
+<section class="bg-surface-container-low py-24 md:py-32 px-6 md:px-12">
+<div class="max-w-7xl mx-auto flex flex-col gap-32">
+<!-- Row 1 -->
+<div class="flex flex-col md:flex-row items-center gap-16 md:gap-24">
+<div class="w-full md:w-5/12 flex flex-col gap-6 order-2 md:order-1">
+<span class="font-label text-primary-container tracking-[0.2em] uppercase text-xs font-bold">Category 01</span>
+<h2 class="font-headline font-black text-5xl md:text-7xl uppercase tracking-tighter text-on-surface leading-none">Free<br/>Weights</h2>
+<p class="font-body text-on-surface-variant text-lg leading-relaxed border-l-2 border-outline-variant/30 pl-4">
+                            Urethane-coated dumbbells, competition kettlebells, and cast iron staples. Built to withstand dropping, slamming, and relentless use.
+                        </p>
+<a class="font-headline font-bold text-sm uppercase tracking-wider text-on-surface hover:text-primary transition-colors flex items-center gap-2 w-max mt-4" href="#">
+                            Shop Category <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="w-full md:w-7/12 order-1 md:order-2">
+<div class="aspect-square md:aspect-[4/3] w-full bg-surface-container-highest relative overflow-hidden rounded-DEFAULT">
+<img class="w-full h-full object-cover opacity-80 mix-blend-luminosity hover:mix-blend-normal transition-all duration-700" data-alt="Wide shot of a dark, pristine gym floor lined with heavy dumbbells on a rack, moody lighting, industrial feel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA49ua2Vz9qQTVFGg5f1YE2hyYGOYNwQpO1JIwgFDDIgYBu17GjNHwBwu-vnHauTfhyZ-GP-YdXJCCk6IZD3eg0Sog7tVNghHLXeeFaAUfdbwSaua8tQZPy4ghtIzqwE5nmNiGpqbupFUJcljPqRbaBDFUOS_5_iHN7iOiorNFKCinl1198piUKDGQ9eYVWC9lbQYNdmB3y09eAxNBASSvJU6DNkmSu0-Wo4tRZ0Aq-QCHJNXVc-_9syiT87lsouGfV6sdZhbl7RA"/>
+</div>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="flex flex-col md:flex-row items-center gap-16 md:gap-24">
+<div class="w-full md:w-7/12">
+<div class="aspect-square md:aspect-[4/3] w-full bg-surface-container-highest relative overflow-hidden rounded-DEFAULT shadow-[20px_20px_60px_rgba(0,0,0,0.5)]">
+<img class="w-full h-full object-cover opacity-80 mix-blend-luminosity hover:mix-blend-normal transition-all duration-700" data-alt="Close up of weight plates loaded on a barbell rack, focused on the heavy metal texture, dark and gritty athletic aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSWPetNGg9RJWJwiNtJif-K8xpatzGfBXO1qguhxerlFPn8q_SZfhIf_PbFc5lo2kf8VfEiQIs5DBN7cdVaOnZLJw_UNRrO9IUOi8LS3oB53JRQBSPpdK-XeiqmotnaF5t4C2vlIUKlmh561GuosFq44RItlM-masceffWT2Si_64w-Oe5VC91NxvhobkfrOsadHPMbR0Uh7aYOJglen7BWXIgaR7nd1bysf7HfolVn3HQwWW3DmM6ycUx65CBXETxNNgD3WPtsw"/>
+</div>
+</div>
+<div class="w-full md:w-5/12 flex flex-col gap-6">
+<span class="font-label text-primary-container tracking-[0.2em] uppercase text-xs font-bold">Category 02</span>
+<h2 class="font-headline font-black text-5xl md:text-7xl uppercase tracking-tighter text-on-surface leading-none">Plates &amp;<br/>Bars</h2>
+<p class="font-body text-on-surface-variant text-lg leading-relaxed border-l-2 border-outline-variant/30 pl-4">
+                            Calibrated for exact weight tolerances. Our barbells and bumper plates deliver consistent spin, whip, and dead-bounce drop after drop.
+                        </p>
+<a class="font-headline font-bold text-sm uppercase tracking-wider text-on-surface hover:text-primary transition-colors flex items-center gap-2 w-max mt-4" href="#">
+                            Shop Category <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Choose Section -->
+<section class="bg-surface py-24 md:py-32 px-6 md:px-12">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-20">
+<h2 class="font-headline font-black text-4xl md:text-5xl uppercase tracking-tighter text-on-surface">The Strens Standard</h2>
+<p class="font-body text-on-surface-variant mt-4 max-w-2xl mx-auto">We don't do mass market. We do precision engineering.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<% featureCards.forEach(feature => { %>
+<div class="bg-surface-container p-10 border border-outline-variant/10 hover:bg-surface-container-high transition-colors duration-300">
+<span class="material-symbols-outlined text-primary-container text-4xl mb-6"><%= feature.icon %></span>
+<h3 class="font-headline font-bold text-xl uppercase tracking-tight text-on-surface mb-3"><%= feature.title %></h3>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+                            <%= feature.description %>
+                        </p>
+</div>
+<% }) %>
+</div>
+</div>
+</section>
+<!-- CTA Banner -->
+<section class="bg-surface-container-highest px-6 md:px-12 py-24 md:py-32 relative overflow-hidden flex items-center justify-center">
+<!-- Background Texture -->
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: repeating-linear-gradient(45deg, var(--tw-colors-outline-variant) 0, var(--tw-colors-outline-variant) 1px, transparent 0, transparent 50%); background-size: 10px 10px;"></div>
+<div class="relative z-10 text-center flex flex-col items-center gap-8 max-w-4xl mx-auto">
+<h2 class="font-headline font-black text-5xl md:text-8xl uppercase tracking-tighter text-on-surface leading-none">
+                    NO EXCUSES.<br/>
+<span class="text-primary-container">JUST IRON.</span>
+</h2>
+<p class="font-body text-on-surface-variant text-lg md:text-xl max-w-xl">
+                    Upgrade your facility or home gym today with equipment that matches your intensity.
+                </p>
+<button class="bg-primary-container text-on-primary-container font-headline font-bold uppercase tracking-tight px-12 py-6 rounded-DEFAULT hover:bg-inverse-primary transition-colors duration-200 shadow-[0_0_60px_rgba(230,0,0,0.2)] mt-4">
+                    Equip Your Space
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<%- include('../partials/footer', { variant: 'home' }) %>
+<!-- BottomNavBar (Mobile) -->
+<%- include('../partials/mobile_nav', { variant: 'home' }) %>
+</body></html>

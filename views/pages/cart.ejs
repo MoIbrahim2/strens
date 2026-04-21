@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Strens Cart</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#690005",
+                        "primary-container": "#e60000",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed": "#410000",
+                        "outline-variant": "#5f3f3a",
+                        "background": "#131313",
+                        "surface-container-highest": "#353534",
+                        "secondary-fixed-dim": "#c9c6c5",
+                        "tertiary-fixed": "#e3e2e2",
+                        "on-primary": "#690000",
+                        "surface-dim": "#131313",
+                        "surface-variant": "#353534",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "surface-container": "#201f1f",
+                        "on-secondary": "#313030",
+                        "on-primary-fixed-variant": "#930100",
+                        "inverse-primary": "#c00000",
+                        "surface-tint": "#ffb4a8",
+                        "tertiary": "#c7c6c6",
+                        "secondary-container": "#484646",
+                        "surface-container-high": "#2a2a2a",
+                        "secondary": "#c9c6c5",
+                        "inverse-surface": "#e5e2e1",
+                        "tertiary-container": "#727272",
+                        "on-tertiary": "#2f3131",
+                        "on-tertiary-fixed-variant": "#464747",
+                        "on-tertiary-container": "#f9f8f8",
+                        "on-secondary-container": "#b8b4b4",
+                        "outline": "#b08781",
+                        "primary": "#ffb4a8",
+                        "surface-container-low": "#1c1b1b",
+                        "error": "#ffb4ab",
+                        "surface": "#131313",
+                        "on-background": "#e5e2e1",
+                        "secondary-fixed": "#e6e1e1",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-surface-variant": "#e9bcb5",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-primary-container": "#fff7f5",
+                        "surface-bright": "#393939",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "on-secondary-fixed-variant": "#484646",
+                        "primary-fixed": "#ffdad4",
+                        "inverse-on-surface": "#313030",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "error-container": "#93000a",
+                        "on-surface": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #131313;
+            color: #e5e2e1;
+        }
+        h1, h2, h3, h4, h5, h6, .font-headline {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col pt-20 pb-24 md:pb-0">
+<%
+const cartItems = typeof items !== 'undefined' ? items : [
+    {
+        imageAlt: 'Dumbbell',
+        imageDataAlt: 'heavy black hexagonal dumbbell on dark textured gym floor studio lighting',
+        imageSrc: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBpo_BllkRQpWsXaiZWn5TcyEslBlL7W7GDdbDPN2_FTinaYdm0EXhn5z3KCDyUPkAPeP4qUmAk-bFCvoqfjRXnxTdUsU3kIYsdtw4c6ZMj0zywA8hxZcj-i_ZBD7rM9VttpVFfd7GT5laGxowkali2f_JMvN-10omzScy1wY_VR-4Kq-LDxQzFl3hA2Gf48vi_yEX2FGOEypABThoVrVQAuEHCkWE9PhcDndd1Zdj8h7kXwcr_QKg3vkmmvNtZseXr8xkQPvlnww',
+        title: 'PRO HEX DUMBBELL - 50LB',
+        sku: 'SKU: HX-50-BLK',
+        price: '$120.00',
+        description: 'Solid cast iron core with heavy-duty rubber coating. Knurled ergonomic handle for maximum grip during intense sessions.',
+        quantity: 2
+    },
+    {
+        imageAlt: 'Kettlebell',
+        imageDataAlt: 'black cast iron kettlebell resting on dark gym mat harsh side lighting shadow',
+        imageSrc: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDVYUiQYANRZb5O_ifWNYKH_nOCfHzqC7KY5EIZgDU197cdfB2itDsXS9C_KFTmlFSkQpEdbCLSRde4KZP9Cdp6VkrFa23UQJ_pfNv5j_ckcP1G9bJtLffZA6zmuEx8FhWHinjxDiD6j6yATR_YZNm12A3dydg72YNObowjlH-jFvNjeeIisZYSw73KdLDY_D0ZOjDIB8DAWayt_ofptpIYHtegpgPaUkGO6XXeIMz_LUcIrI4dzzm6BAJ1nn1XekEgFilfJw3ItQ',
+        title: 'COMPETITION KETTLEBELL - 24KG',
+        sku: 'SKU: KB-24-CMP',
+        price: '$185.00',
+        description: 'Machined flat base for flawless stability. Smooth texture handle designed for high-rep snatch and clean cycles.',
+        quantity: 1
+    },
+    {
+        imageAlt: 'Resistance Bands',
+        imageDataAlt: 'heavy duty black and red resistance bands coiled on a dark industrial floor',
+        imageSrc: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDN_izIARbr4Mv_8UW_Y4Kf-5wWDJu-OL02D4wSHQdbFjpAvw_dCY1gjYksDgzB7mLr1DjpUo2P4JEyWy8jLgbLdQMRzrbvtJg01ddwYeEVNC9kAXpwUdxtRbZfy8NSXjZCtdZjyk2OlRqZInVclvSHOJJds_HBhS0JXxKTAdBCZ_xE4LMVdVX83KCMsq7GUVVpvWJcAgMt5pEnK_QgLTA4Ct183FoIwabV8IlwXj3EVucOG61_D7EJCpS6Mo9Hw184-humB7JqZQ',
+        title: 'TACTICAL RESISTANCE BAND SET',
+        sku: 'SKU: RB-SET-TAC',
+        price: '$65.00',
+        description: 'Multi-layered latex for explosive power training. Includes heavy-duty carabiners and reinforced anchor straps.',
+        quantity: 1
+    }
+];
+%>
+<!-- TopAppBar -->
+<%- include('../partials/navbar', { variant: 'cart' }) %>
+<!-- Main Content Canvas -->
+<main class="flex-grow max-w-7xl mx-auto w-full px-6 md:px-12 py-12 flex flex-col lg:flex-row gap-12">
+<!-- Cart Items Section -->
+<section class="flex-1 flex flex-col gap-8">
+<header class="mb-4">
+<h1 class="font-headline text-5xl font-bold uppercase tracking-tighter text-on-background mb-2">Your Cart</h1>
+<p class="font-body text-on-surface-variant text-lg">3 ITEMS SELECTED FOR PERFORMANCE</p>
+</header>
+<!-- Item 1 -->
+<% cartItems.forEach(item => { %>
+<article class="bg-surface-container-low p-6 flex flex-col sm:flex-row gap-6 items-start sm:items-center group hover:bg-surface-container-high transition-colors duration-200 rounded">
+<div class="w-full sm:w-40 aspect-square bg-surface-container-lowest rounded overflow-hidden relative">
+<img alt="<%= item.imageAlt %>" class="w-full h-full object-cover mix-blend-luminosity opacity-80" data-alt="<%= item.imageDataAlt %>" src="<%= item.imageSrc %>"/>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline text-2xl font-bold uppercase tracking-tight text-on-surface"><%= item.title %></h3>
+<p class="font-label text-sm uppercase tracking-widest text-on-surface-variant mt-1"><%= item.sku %></p>
+</div>
+<span class="font-headline text-xl font-bold text-primary"><%= item.price %></span>
+</div>
+<p class="font-body text-sm text-on-surface-variant line-clamp-2 mt-2"><%= item.description %></p>
+<div class="flex items-center gap-6 mt-4 pt-4 border-t border-outline-variant/15">
+<div class="flex items-center bg-surface-container-lowest rounded">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="font-headline font-bold text-lg w-8 text-center"><%= item.quantity %></span>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+<button class="font-label text-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">delete</span>
+                            Remove
+                        </button>
+</div>
+</div>
+</article>
+<% }) %>
+</section>
+<!-- Summary Section -->
+<aside class="w-full lg:w-[400px] flex-shrink-0">
+<div class="bg-surface-container-low p-8 rounded sticky top-28 flex flex-col gap-6">
+<h2 class="font-headline text-2xl font-bold uppercase tracking-tight text-on-surface mb-2">Order Summary</h2>
+<div class="flex flex-col gap-4 font-body">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span>Subtotal (4 items)</span>
+<span class="font-headline font-bold text-on-surface">$490.00</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span>Heavy Freight Shipping</span>
+<span class="font-headline font-bold text-on-surface">Calculated at next step</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span>Estimated Tax</span>
+<span class="font-headline font-bold text-on-surface">$41.65</span>
+</div>
+</div>
+<div class="h-px w-full bg-outline-variant/20 my-2"></div>
+<div class="flex justify-between items-end">
+<span class="font-headline text-lg uppercase tracking-widest text-on-surface-variant">Total</span>
+<span class="font-headline text-4xl font-bold text-primary">$531.65</span>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container font-headline text-xl font-bold uppercase tracking-tighter py-5 rounded mt-4 hover:bg-primary-container/90 transition-colors shadow-[0_0_40px_rgba(230,0,0,0.15)] flex items-center justify-center gap-2 group">
+                    PROCEED TO CHECKOUT
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<p class="font-label text-xs text-center text-on-surface-variant uppercase tracking-widest mt-2 flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+                    Secure Encrypted Checkout
+                </p>
+</div>
+</aside>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<%- include('../partials/mobile_nav', { variant: 'cart' }) %>
+<!-- Footer -->
+<%- include('../partials/footer', { variant: 'cart' }) %>
+</body></html>

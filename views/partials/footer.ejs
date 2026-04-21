@@ -1,0 +1,104 @@
+<%
+const footerVariant = typeof variant !== 'undefined' ? variant : 'home';
+%>
+<% if (footerVariant === 'home') { %>
+<footer class="bg-[#0E0E0E] text-[#E60000] font-space-grotesk text-sm tracking-tight relative w-full py-16 border-t-4 border-[#E60000]">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-12 max-w-7xl mx-auto">
+<div class="md:col-span-2 flex flex-col justify-between gap-8">
+<div class="text-4xl font-black text-white/10 uppercase">
+                    STRENS
+                </div>
+<div class="text-white/40 max-w-sm font-body">
+                    © 2024 STRENS PRECISION EQUIPMENT. ENGINEERED FOR POWER.
+                </div>
+</div>
+<div class="flex flex-col gap-4">
+<a class="text-white/40 hover:text-[#E60000] transition-colors font-bold uppercase" href="#">Privacy Policy</a>
+<a class="text-white/40 hover:text-[#E60000] transition-colors font-bold uppercase" href="#">Terms of Service</a>
+</div>
+<div class="flex flex-col gap-4">
+<a class="text-white/40 hover:text-[#E60000] transition-colors font-bold uppercase" href="#">Shipping Info</a>
+<a class="text-white/40 hover:text-[#E60000] transition-colors font-bold uppercase" href="#">Returns</a>
+</div>
+</div>
+</footer>
+<% } else if (footerVariant === 'shop') { %>
+<footer class="bg-[#0E0E0E] relative w-full py-16 border-t-4 border-[#E60000] mt-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-12 max-w-7xl mx-auto">
+<div class="md:col-span-2">
+<h2 class="text-4xl font-black text-white/10 uppercase font-headline mb-4">STRENS</h2>
+<p class="font-space-grotesk text-sm tracking-tight text-[#E60000] font-headline uppercase font-bold">© 2024 STRENS PRECISION EQUIPMENT. ENGINEERED FOR POWER.</p>
+</div>
+<div>
+<ul class="flex flex-col gap-3">
+<li><a class="font-space-grotesk text-sm tracking-tight text-white/40 hover:text-[#E60000] transition-colors font-headline uppercase" href="#">Privacy Policy</a></li>
+<li><a class="font-space-grotesk text-sm tracking-tight text-white/40 hover:text-[#E60000] transition-colors font-headline uppercase" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div>
+<ul class="flex flex-col gap-3">
+<li><a class="font-space-grotesk text-sm tracking-tight text-white/40 hover:text-[#E60000] transition-colors font-headline uppercase" href="#">Shipping Info</a></li>
+<li><a class="font-space-grotesk text-sm tracking-tight text-white/40 hover:text-[#E60000] transition-colors font-headline uppercase" href="#">Returns</a></li>
+</ul>
+</div>
+</div>
+</footer>
+<% } else if (footerVariant === 'product') { %>
+<footer class="bg-[#0E0E0E] font-space-grotesk text-sm tracking-tight relative w-full py-16 border-t-4 border-[#E60000] flat grid grid-cols-1 md:grid-cols-4 gap-12 px-12 max-w-7xl mx-auto">
+<div class="md:col-span-1">
+<div class="text-4xl font-black text-white/10 uppercase mb-4">STRENS</div>
+<p class="text-[#E60000] font-bold uppercase mb-2">Engineered For Power</p>
+<p class="text-white/40 text-xs mt-8">© 2024 STRENS PRECISION EQUIPMENT. ENGINEERED FOR POWER.</p>
+</div>
+<div class="flex flex-col gap-3">
+<a class="text-white/40 hover:text-[#E60000] transition-colors" href="#">Privacy Policy</a>
+<a class="text-white/40 hover:text-[#E60000] transition-colors" href="#">Terms of Service</a>
+</div>
+<div class="flex flex-col gap-3">
+<a class="text-white/40 hover:text-[#E60000] transition-colors" href="#">Shipping Info</a>
+<a class="text-white/40 hover:text-[#E60000] transition-colors" href="#">Returns</a>
+</div>
+</footer>
+<% } else if (footerVariant === 'cart') { %>
+<footer class="relative w-full py-16 bg-[#0E0E0E] border-t-4 border-[#E60000] flat mt-auto hidden md:block">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-12 max-w-7xl mx-auto">
+<div class="col-span-1 md:col-span-4 mb-8">
+<div class="text-4xl font-black text-white/10 uppercase font-headline tracking-widest">
+                    STRENS
+                </div>
+</div>
+<div class="flex flex-col gap-4 font-space-grotesk text-sm tracking-tight text-[#E60000]">
+<a class="text-white/40 hover:text-[#E60000] transition-colors" href="#">Privacy Policy</a>
+<a class="text-white/40 hover:text-[#E60000] transition-colors" href="#">Terms of Service</a>
+<a class="text-white/40 hover:text-[#E60000] transition-colors" href="#">Shipping Info</a>
+<a class="text-white/40 hover:text-[#E60000] transition-colors" href="#">Returns</a>
+</div>
+<div class="col-span-1 md:col-span-3 flex items-end justify-end">
+<p class="font-space-grotesk text-sm tracking-tight text-[#E60000] text-white/40">
+                    © 2024 STRENS PRECISION EQUIPMENT. ENGINEERED FOR POWER.
+                </p>
+</div>
+</div>
+</footer>
+<% } else if (footerVariant === 'checkout') { %>
+<footer class="bg-[#0E0E0E] relative w-full py-16 border-t-4 border-[#E60000] mt-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-12 max-w-7xl mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="text-4xl font-black text-white/10 uppercase font-headline">STRENS</div>
+</div>
+<div class="col-span-1 md:col-span-3 flex flex-col md:flex-row justify-end gap-12 md:gap-24">
+<div class="flex flex-col gap-4">
+<a class="font-space-grotesk text-sm tracking-tight text-white/40 hover:text-[#E60000] transition-colors" href="#">Privacy Policy</a>
+<a class="font-space-grotesk text-sm tracking-tight text-white/40 hover:text-[#E60000] transition-colors" href="#">Terms of Service</a>
+</div>
+<div class="flex flex-col gap-4">
+<a class="font-space-grotesk text-sm tracking-tight text-white/40 hover:text-[#E60000] transition-colors" href="#">Shipping Info</a>
+<a class="font-space-grotesk text-sm tracking-tight text-white/40 hover:text-[#E60000] transition-colors" href="#">Returns</a>
+</div>
+</div>
+<div class="col-span-1 md:col-span-4 mt-12 pt-8 border-t border-white/5">
+<p class="font-space-grotesk text-sm tracking-tight text-white/40 uppercase">© 2024 STRENS PRECISION EQUIPMENT. ENGINEERED FOR POWER.</p>
+</div>
+</div>
+</footer>
+<% } %>

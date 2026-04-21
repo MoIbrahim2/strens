@@ -1,0 +1,80 @@
+<%
+const mobileNavVariant = typeof variant !== 'undefined' ? variant : 'home';
+%>
+<% if (mobileNavVariant === 'home') { %>
+<nav class="bg-[#131313]/95 backdrop-blur-lg text-[#E60000] text-[10px] font-bold font-space-grotesk uppercase fixed bottom-0 w-full rounded-t-sm z-50 border-t border-[#2A2A2A] shadow-[0_-4px_20px_rgba(0,0,0,0.5)] flex justify-around items-center h-16 pb-safe px-4 md:hidden">
+<a class="flex flex-col items-center justify-center text-[#E60000] scale-110 tap-highlight-transparent" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">home</span>
+            Home
+        </a>
+<a class="flex flex-col items-center justify-center text-white/40 tap-highlight-transparent hover:text-white/70 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">storefront</span>
+            Shop
+        </a>
+<a class="flex flex-col items-center justify-center text-white/40 tap-highlight-transparent hover:text-white/70 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">shopping_cart</span>
+            Cart
+        </a>
+<a class="flex flex-col items-center justify-center text-white/40 tap-highlight-transparent hover:text-white/70 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+            Account
+        </a>
+</nav>
+<% } else if (mobileNavVariant === 'shop') { %>
+<nav class="bg-[#131313]/95 backdrop-blur-lg fixed bottom-0 w-full rounded-t-sm z-50 border-t border-[#2A2A2A] shadow-[0_-4px_20px_rgba(0,0,0,0.5)] flex justify-around items-center h-16 pb-safe px-4 md:hidden">
+<a class="flex flex-col items-center justify-center text-white/40 tap-highlight-transparent" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="text-[10px] font-bold font-space-grotesk uppercase font-headline">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#E60000] scale-110 tap-highlight-transparent" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="storefront">storefront</span>
+<span class="text-[10px] font-bold font-space-grotesk uppercase font-headline">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center text-white/40 tap-highlight-transparent" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="shopping_cart">shopping_cart</span>
+<span class="text-[10px] font-bold font-space-grotesk uppercase font-headline">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-white/40 tap-highlight-transparent" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="text-[10px] font-bold font-space-grotesk uppercase font-headline">Account</span>
+</a>
+</nav>
+<% } else if (mobileNavVariant === 'product') { %>
+<nav class="bg-[#131313]/95 backdrop-blur-lg text-[10px] font-bold font-space-grotesk uppercase fixed bottom-0 w-full rounded-t-sm z-50 border-t border-[#2A2A2A] shadow-[0_-4px_20px_rgba(0,0,0,0.5)] flex justify-around items-center h-16 pb-safe px-4 md:hidden">
+<a class="flex flex-col items-center justify-center text-white/40" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+            Home
+        </a>
+<a class="flex flex-col items-center justify-center text-[#E60000] scale-110" href="#">
+<span class="material-symbols-outlined mb-1">storefront</span>
+            Shop
+        </a>
+<a class="flex flex-col items-center justify-center text-white/40" href="#">
+<span class="material-symbols-outlined mb-1">shopping_cart</span>
+            Cart
+        </a>
+<a class="flex flex-col items-center justify-center text-white/40" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+            Account
+        </a>
+</nav>
+<% } else if (mobileNavVariant === 'cart') { %>
+<nav class="fixed bottom-0 w-full rounded-t-sm z-50 bg-[#131313]/95 backdrop-blur-lg border-t border-[#2A2A2A] shadow-[0_-4px_20px_rgba(0,0,0,0.5)] flex justify-around items-center h-16 pb-safe px-4 md:hidden">
+<button class="flex flex-col items-center justify-center text-white/40 tap-highlight-transparent">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[10px] font-bold font-space-grotesk uppercase mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-white/40 tap-highlight-transparent">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span class="text-[10px] font-bold font-space-grotesk uppercase mt-1">Shop</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#E60000] scale-110 tap-highlight-transparent">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="text-[10px] font-bold font-space-grotesk uppercase mt-1">Cart</span>
+</button>
+<button class="flex flex-col items-center justify-center text-white/40 tap-highlight-transparent">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-bold font-space-grotesk uppercase mt-1">Account</span>
+</button>
+</nav>
+<% } %>

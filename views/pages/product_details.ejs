@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Strens - Product Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#690005",
+                    "primary-container": "#e60000",
+                    "on-error-container": "#ffdad6",
+                    "on-primary-fixed": "#410000",
+                    "outline-variant": "#5f3f3a",
+                    "background": "#131313",
+                    "surface-container-highest": "#353534",
+                    "secondary-fixed-dim": "#c9c6c5",
+                    "tertiary-fixed": "#e3e2e2",
+                    "on-primary": "#690000",
+                    "surface-dim": "#131313",
+                    "surface-variant": "#353534",
+                    "tertiary-fixed-dim": "#c7c6c6",
+                    "surface-container": "#201f1f",
+                    "on-secondary": "#313030",
+                    "on-primary-fixed-variant": "#930100",
+                    "inverse-primary": "#c00000",
+                    "surface-tint": "#ffb4a8",
+                    "tertiary": "#c7c6c6",
+                    "secondary-container": "#484646",
+                    "surface-container-high": "#2a2a2a",
+                    "secondary": "#c9c6c5",
+                    "inverse-surface": "#e5e2e1",
+                    "tertiary-container": "#727272",
+                    "on-tertiary": "#2f3131",
+                    "on-tertiary-fixed-variant": "#464747",
+                    "on-tertiary-container": "#f9f8f8",
+                    "on-secondary-container": "#b8b4b4",
+                    "outline": "#b08781",
+                    "primary": "#ffb4a8",
+                    "surface-container-low": "#1c1b1b",
+                    "error": "#ffb4ab",
+                    "surface": "#131313",
+                    "on-background": "#e5e2e1",
+                    "secondary-fixed": "#e6e1e1",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-surface-variant": "#e9bcb5",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "on-primary-container": "#fff7f5",
+                    "surface-bright": "#393939",
+                    "primary-fixed-dim": "#ffb4a8",
+                    "on-secondary-fixed-variant": "#484646",
+                    "primary-fixed": "#ffdad4",
+                    "inverse-on-surface": "#313030",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "error-container": "#93000a",
+                    "on-surface": "#e5e2e1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {},
+            "fontFamily": {
+                    "headline": [
+                            "Space Grotesk"
+                    ],
+                    "body": [
+                            "Inter"
+                    ],
+                    "label": [
+                            "Inter"
+                    ]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #131313; color: #e5e2e1; }
+        h1, h2, h3, h4, h5, h6, .font-headline { font-family: 'Space Grotesk', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen pb-16 md:pb-0">
+<%
+const galleryThumbnails = typeof productGalleryThumbnails !== 'undefined' ? productGalleryThumbnails : [
+        {
+                alt: 'Strens Elite Kettlebell Front',
+                dataAlt: 'front view of a heavy black cast iron kettlebell sitting on a dark rubber gym floor',
+                src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC4OVZlaYF_JQ6Il-rPV0wkoQuuVjOYaM3RIMJRxPFYP3XeEtwaO_ja2v0p3lO26Jd35v4JVFJiHMRSD2VIP91JT5NOI_u1TIKoMhdl7Xf2rFt0micg1DPWE6EHjVtXYFxV_mMGDB9fJawEMZcPSr8Wq6JifNjE35Z5lm7K84PGkD7oHaVVpofyJt1NO9UJ4SNI5XNH45x35IjbAFjmhOQTEbq_nUTojtZozadVEBpxHGglSst_QnwmbQEqh8T76PzMzylKGsDwlw',
+                active: true
+        },
+        {
+                alt: 'Strens Elite Kettlebell Handle',
+                dataAlt: 'close-up of the textured handle of a black cast iron kettlebell',
+                src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDddJ6ykz7snRLEcO8lHv8q66Dxi030VfN6skPnkmX2ETpiOrhGcNCCIJ_stQd2Qf_QP60zvqJcRJOOOHwPvAFhI7qF2j_54brQlUMqXVkOxnTI3tLGxANjwpfb54QhIA4dxc2N9LHSGkIzqjlgPa1bzs9SyHuKPCDk1_ZZFtwDjeWYfHMfN6F6t5FZFRu7Tm9Hjml0EJeNf9HVGkRGt6q01NdgynttXxlcl6H8or-DnB7Qf43r8OcK2EWvSwzth8z5uV6Vf2MNfw',
+                active: false
+        },
+        {
+                alt: 'Strens Elite Kettlebell Base',
+                dataAlt: 'low angle view showing the flat machined base of a heavy kettlebell',
+                src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCZ3BaPayzkOyJaKhbqR7A1ogtVI5L8nI4BEw7Z5gu0DbVSd96b29AJ8R5mzBKKVtew75Cneim9VWDn4tBN3Dtwy5yHiF7pkWqs8551vHN0T0sN18j0tc_YhzqmyCrMUCjd0eZ26V6FWc9rFECNtBr-BXCIrdjRZPBxnJ9g_pbuV6hnmdVYcKoSKEil3yS8a61IAphU7TYTWqsppair-pToPd5Bce8lPnAlSyVP5Est3FnEOLWgCcrEsL8KSY-3rFjfOx3kzVEHVA',
+                active: false
+        },
+        {
+                alt: 'Strens Elite Kettlebell In Use',
+                dataAlt: 'muscular athlete swinging a black kettlebell in a dark gritty industrial gym',
+                src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD85hLETgQlk0c-mDaiVOiTUPEK1I-jCTdapWPoN0JpgTKN1J5fKE7GOFaZua-qdJfOqLczMDlt4zM1VXHTbToLm7mpRQrEYawi5EacseGgwWX_1usqCyXnvRPR6vBGHR0mePlhulZDYQMQsedn984pDGYdtdvmYwHuoQNr8GLIdGqD3RrKuFjPJ5rsVVQA96MOi3sTe3zgngVdmZ3pkkX76zD2FOQjL101fbWdlkxwr7j5DGsmiLyOjY5PZ4dOhPGAAnStNsAt2w',
+                active: false
+        }
+];
+const weightOptions = typeof productWeights !== 'undefined' ? productWeights : [
+        { label: '16 KG', selected: false },
+        { label: '24 KG', selected: true },
+        { label: '32 KG', selected: false }
+];
+const technicalSpecs = typeof productSpecs !== 'undefined' ? productSpecs : [
+        { label: 'Material', value: 'Single-Cast Iron' },
+        { label: 'Finish', value: 'E-Coat Matte' },
+        { label: 'Base', value: 'Machined Flat' },
+        { label: 'Tolerance', value: '+/- 1%' }
+];
+%>
+<!-- TopAppBar -->
+<%- include('../partials/navbar', { variant: 'product' }) %>
+<!-- Main Content -->
+<main class="pt-24 md:pt-32 px-4 md:px-8 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 mb-24">
+<!-- Image Gallery -->
+<div class="flex flex-col gap-4">
+<div class="bg-surface-container-low aspect-square rounded overflow-hidden">
+<img alt="Strens Elite Kettlebell" class="w-full h-full object-cover" data-alt="close-up of a heavy black cast iron kettlebell sitting on a dark rubber gym floor with dramatic top lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYTl897k4x-RjcPRU6dExXQhHF8e5X7xbzs6e_itgFfwJz-TpBtMMuvwsrIcTYJtd_FQheG1MNfLG-neujqIjituVFQbcBP-vm15a1StITle_GxkXFIkEICK5sF0ei9uQi5pJW_JtKA5vQbA_nhQIpN1k8HQSrnL3aEBww92rnVffRdyIebs9UOQRIkSRGSEeK5RTQIOdIHXq-OeI6PIK8wGsNA3o2UuDo2WLlYC04xPgqoczDp8wdQxIe_A2N-ezyPA9Bi_Hk1A"/>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<% galleryThumbnails.forEach(thumb => { %>
+<div class="bg-surface-container-low aspect-square rounded overflow-hidden cursor-pointer <%= thumb.active ? 'outline outline-2 outline-primary' : 'opacity-70 hover:opacity-100 transition-opacity' %>">
+<img alt="<%= thumb.alt %>" class="w-full h-full object-cover" data-alt="<%= thumb.dataAlt %>" src="<%= thumb.src %>"/>
+</div>
+<% }) %>
+</div>
+</div>
+<!-- Product Info -->
+<div class="flex flex-col gap-8">
+<div>
+<p class="font-headline text-label-sm uppercase tracking-widest text-primary mb-2">Free Weights / Kettlebells</p>
+<h1 class="font-headline text-display-lg font-black uppercase tracking-tighter leading-none mb-4">Elite Pro<br/>Kettlebell</h1>
+<p class="text-headline-lg font-headline font-bold text-surface-tint">$129.00 <span class="text-body-md text-on-surface-variant font-normal">USD</span></p>
+</div>
+<div class="text-body-md leading-relaxed text-on-surface-variant">
+                Engineered for maximum power output and relentless durability. The Elite Pro Kettlebell features a single-cast gravity die-cast construction, ensuring perfect weight distribution and a flawless finish. The raw, textured handle provides superior grip chalk or no chalk.
+            </div>
+<div class="space-y-6">
+<!-- Weight Selection -->
+<div>
+<h3 class="font-headline text-body-md font-bold uppercase mb-3 text-on-surface">Weight</h3>
+<div class="flex flex-wrap gap-3">
+<% weightOptions.forEach(option => { %>
+<button class="<%= option.selected ? 'px-6 py-3 bg-primary-container text-on-primary-container font-headline font-bold' : 'px-6 py-3 bg-surface-container-low border border-outline-variant/30 text-on-surface font-headline font-bold hover:bg-surface-container-high transition-colors' %>"><%= option.label %></button>
+<% }) %>
+</div>
+</div>
+<!-- Quantity & Add to Cart -->
+<div class="flex gap-4 items-end">
+<div class="w-32">
+<h3 class="font-headline text-body-md font-bold uppercase mb-3 text-on-surface">Quantity</h3>
+<div class="flex items-center bg-surface-container-lowest border-b-2 border-outline-variant px-4 py-3">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">remove</span>
+<span class="flex-1 text-center font-headline font-bold text-on-surface">1</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">add</span>
+</div>
+</div>
+<button class="flex-1 bg-gradient-to-r from-primary to-primary-container text-on-primary-container font-headline text-title-lg font-bold uppercase py-4 rounded-DEFAULT flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">shopping_cart</span>
+                        Add to Cart
+                    </button>
+</div>
+</div>
+<!-- Specs Grid -->
+<div class="mt-8 pt-8 border-t border-surface-container-high">
+<h3 class="font-headline text-title-lg font-bold uppercase mb-6 text-on-surface">Technical Specs</h3>
+<div class="grid grid-cols-2 gap-x-8 gap-y-4">
+<% technicalSpecs.forEach(spec => { %>
+<div class="flex flex-col">
+<span class="text-label-sm uppercase tracking-widest text-on-surface-variant"><%= spec.label %></span>
+<span class="font-headline font-bold text-on-surface"><%= spec.value %></span>
+</div>
+<% }) %>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<%- include('../partials/mobile_nav', { variant: 'product' }) %>
+<!-- Footer -->
+<%- include('../partials/footer', { variant: 'product' }) %>
+</body></html>

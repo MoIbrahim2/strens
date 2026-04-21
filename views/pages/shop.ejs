@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Strens - Shop</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error": "#690005",
+                      "primary-container": "#e60000",
+                      "on-error-container": "#ffdad6",
+                      "on-primary-fixed": "#410000",
+                      "outline-variant": "#5f3f3a",
+                      "background": "#131313",
+                      "surface-container-highest": "#353534",
+                      "secondary-fixed-dim": "#c9c6c5",
+                      "tertiary-fixed": "#e3e2e2",
+                      "on-primary": "#690000",
+                      "surface-dim": "#131313",
+                      "surface-variant": "#353534",
+                      "tertiary-fixed-dim": "#c7c6c6",
+                      "surface-container": "#201f1f",
+                      "on-secondary": "#313030",
+                      "on-primary-fixed-variant": "#930100",
+                      "inverse-primary": "#c00000",
+                      "surface-tint": "#ffb4a8",
+                      "tertiary": "#c7c6c6",
+                      "secondary-container": "#484646",
+                      "surface-container-high": "#2a2a2a",
+                      "secondary": "#c9c6c5",
+                      "inverse-surface": "#e5e2e1",
+                      "tertiary-container": "#727272",
+                      "on-tertiary": "#2f3131",
+                      "on-tertiary-fixed-variant": "#464747",
+                      "on-tertiary-container": "#f9f8f8",
+                      "on-secondary-container": "#b8b4b4",
+                      "outline": "#b08781",
+                      "primary": "#ffb4a8",
+                      "surface-container-low": "#1c1b1b",
+                      "error": "#ffb4ab",
+                      "surface": "#131313",
+                      "on-background": "#e5e2e1",
+                      "secondary-fixed": "#e6e1e1",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-surface-variant": "#e9bcb5",
+                      "on-tertiary-fixed": "#1a1c1c",
+                      "on-primary-container": "#fff7f5",
+                      "surface-bright": "#393939",
+                      "primary-fixed-dim": "#ffb4a8",
+                      "on-secondary-fixed-variant": "#484646",
+                      "primary-fixed": "#ffdad4",
+                      "inverse-on-surface": "#313030",
+                      "on-secondary-fixed": "#1c1b1b",
+                      "error-container": "#93000a",
+                      "on-surface": "#e5e2e1"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Space Grotesk"
+                      ],
+                      "body": [
+                              "Inter"
+                      ],
+                      "label": [
+                              "Inter"
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-surface');
+            font-family: theme('fontFamily.body');
+        }
+        h1, h2, h3, h4, h5, h6, .font-headline {
+            font-family: theme('fontFamily.headline');
+        }
+      </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+<%
+const products = typeof shopProducts !== 'undefined' ? shopProducts : [
+        {
+                category: 'Barbells',
+                name: 'STRENS Apex Olympic Bar',
+                price: '$299.00',
+                imageAlt: 'Heavy duty olympic barbell resting on rack in dark industrial gym',
+                imageDataAlt: 'Heavy duty olympic barbell resting on rack in dark industrial gym setting with dramatic lighting highlighting the knurling',
+                imageSrc: 'https://lh3.googleusercontent.com/aida-public/AB6AXuANH8AcqHk9zrllL4qGdC-yd1Ifhy3xg2GrBNr-kvqghPbnkHz5dVl2H4ee3TetTbEHwC_GMdXzMHZSVP9-ZUjyUZDPhnC2zDJkuOYpNfkwh-IuhasgcCIEQl_dmL3xnJodeGVXjTSqnOi7yCwt_2bjYumwbifLE0G3wvCUa7-qe0sJ_HXaMx_mjrggXLxC7miBzs4lCOJTskvQM1INYzaWHSIjHOMWyKUjiGYvjlXVaezirnQri_5aDqtD1ogQLlDgeQRVTI3VlA',
+                badgeText: 'New',
+                badgeClass: 'absolute top-3 left-3 bg-primary-container text-on-primary-container text-[10px] font-headline font-bold uppercase px-2 py-1 tracking-widest rounded-sm'
+        },
+        {
+                category: 'Plates',
+                name: 'Tactical Bumper Plate - 45lb',
+                price: '$85.00',
+                imageAlt: 'Stack of black cast iron bumper plates on gym floor',
+                imageDataAlt: 'Stack of heavy black cast iron bumper plates resting on dark rubber gym floor with stark dramatic side lighting',
+                imageSrc: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAg1FaWaQY_IbAprLiVXrLkaQ_aiYJ-gKUv9kWvEt1i42xpgkySv_jRcy_mtT4bmdWJm7_hN7YKsz70EO-MzQv8CrIeay1i0I9GYCCJrrxVKQ0J77ewtHfxN-YuauayAMsqKV9uUkNBf6memRcpACBJcWwZW2IH4bsqA8EVgidb3K-Uoksru3R5FFtc1cNXcdP4Z2W0Nd6OAJyP5I8EpkgT7oITj8DMU5RntFeT9GekOXQ78TaDxr_qIbSBGlK-s-ybPmPkAH9CVw'
+        },
+        {
+                category: 'Racks',
+                name: 'Goliath Power Rack Pro',
+                price: '$1,299.00',
+                imageAlt: 'Massive steel power rack in industrial gym setting',
+                imageDataAlt: 'Massive black steel power rack squat cage in dimly lit industrial warehouse gym with spotlight illumination',
+                imageSrc: 'https://lh3.googleusercontent.com/aida-public/AB6AXuByTC6jW8krP7Tb9S46SImn80i10ptsEi_Qgs53GUTDbxmvwS0DNeaNzlrd6wCtt1bNcnnJ0D3aKeLJTOhBLiykCMuDxJubmkTtGT1Y7uZwTo4BeID8fzjt5Ixpcd_CXFQCNbz8k3eFmhKRvxd8mqzDXwRfaQ_OfcP45g4IxOZU4g6jMAC6yF10gPr7oBx-x7D24tQtt7A1V79QPjdWomYoEnbhYYgCuoRMArLSPBrIMSzp-Iy3WX4H6vx62g2rB2_r9ftSdB1RAA',
+                badgeText: 'Bestseller',
+                badgeClass: 'absolute top-3 left-3 bg-surface-container-highest text-on-surface text-[10px] font-headline font-bold uppercase px-2 py-1 tracking-widest rounded-sm border border-outline-variant/50'
+        },
+        {
+                category: 'Accessories',
+                name: 'Carbon Fiber Locking Collars',
+                price: '$45.00',
+                iconOnly: true,
+                iconName: 'fitness_center'
+        }
+];
+%>
+<!-- TopAppBar -->
+<%- include('../partials/navbar', { variant: 'shop' }) %>
+<!-- Main Content Area -->
+<main class="flex-grow pt-24 pb-20 md:pb-32 px-4 md:px-8 max-w-[1600px] mx-auto w-full flex flex-col md:flex-row gap-8">
+<!-- Sidebar Filters -->
+<%- include('../partials/shop_sidebar') %>
+<!-- Product Grid -->
+<div class="flex-1 flex flex-col">
+<!-- Sorting & Mobile Filter Toggle -->
+<div class="flex justify-between items-center mb-8">
+<p class="text-on-surface-variant text-sm font-medium">Showing 1-12 of 48 items</p>
+<div class="flex items-center gap-4">
+<button class="md:hidden flex items-center gap-2 text-on-surface bg-surface-container-low px-4 py-2 rounded-DEFAULT">
+<span class="material-symbols-outlined text-sm" data-icon="tune">tune</span>
+<span class="text-sm font-bold uppercase font-headline">Filters</span>
+</button>
+<div class="flex items-center gap-2">
+<label class="text-sm text-on-surface-variant hidden sm:block">Sort by:</label>
+<select class="bg-surface-container-lowest border-b-2 border-outline-variant text-on-surface text-sm rounded-DEFAULT py-2 px-3 focus:ring-0 focus:border-primary outline-none">
+<option>Featured</option>
+<option>Price: Low to High</option>
+<option>Price: High to Low</option>
+<option>Newest Arrivals</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<% products.forEach(product => { %>
+<div class="group bg-surface-container-low rounded-DEFAULT overflow-hidden hover:bg-surface-container-high transition-all duration-300 flex flex-col h-full border border-transparent hover:border-outline-variant/30 relative">
+<div class="relative aspect-square w-full bg-surface-container-lowest overflow-hidden">
+<% if (product.iconOnly) { %>
+<div class="w-full h-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-6xl text-surface-bright" data-icon="<%= product.iconName %>"><%= product.iconName %></span>
+</div>
+<% } else { %>
+<img alt="<%= product.imageAlt %>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="<%= product.imageDataAlt %>" src="<%= product.imageSrc %>"/>
+<% } %>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center p-4">
+<button class="bg-primary-container text-on-primary-container font-headline uppercase tracking-wide font-bold text-sm px-6 py-3 rounded-DEFAULT w-full flex items-center justify-center gap-2 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-[0_4px_20px_rgba(230,0,0,0.3)]">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+                                                                Quick View
+                                                        </button>
+</div>
+<% if (product.badgeText) { %>
+<div class="<%= product.badgeClass %>"><%= product.badgeText %></div>
+<% } %>
+</div>
+<div class="p-5 flex flex-col flex-grow">
+<p class="text-label text-xs text-on-surface-variant uppercase tracking-widest mb-1"><%= product.category %></p>
+<h3 class="font-headline text-lg font-bold text-on-surface mb-2 line-clamp-2 leading-tight"><%= product.name %></h3>
+<div class="mt-auto flex justify-between items-end">
+<p class="font-headline text-xl font-black text-on-surface"><%= product.price %></p>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<% }) %>
+</div>
+<!-- Pagination -->
+<div class="mt-12 flex justify-center items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-DEFAULT bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-DEFAULT bg-primary-container text-on-primary-container font-headline font-bold text-sm shadow-[0_0_15px_rgba(230,0,0,0.2)]">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-DEFAULT bg-surface-container-low text-on-surface hover:bg-surface-container-high font-headline font-bold text-sm transition-colors">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-DEFAULT bg-surface-container-low text-on-surface hover:bg-surface-container-high font-headline font-bold text-sm transition-colors">3</button>
+<span class="text-on-surface-variant px-2">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-DEFAULT bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<%- include('../partials/mobile_nav', { variant: 'shop' }) %>
+<!-- Footer -->
+<%- include('../partials/footer', { variant: 'shop' }) %>
+</body></html>
